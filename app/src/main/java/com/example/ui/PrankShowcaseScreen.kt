@@ -105,8 +105,8 @@ import java.text.NumberFormat
 import java.util.Locale
 import kotlin.math.roundToInt
 
-private const val SS_WIDTH = 720f
-private const val SS_HEIGHT = 1600f
+private const val SS_WIDTH = 623f
+private const val SS_HEIGHT = 1280f
 private const val SS_ASPECT = SS_WIDTH / SS_HEIGHT
 
 @Composable
@@ -137,7 +137,8 @@ fun PrankShowcaseScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFFFAF7EE))
+            .background(if (state.isSideCompilerOpen) ObsidianBg else Color(0xFFFAF7EE))
+            .windowInsetsPadding(WindowInsets.safeDrawing)
     ) {
         Row(modifier = Modifier.fillMaxSize()) {
             // Left / Full Pane: Exact Profile Screenshot with seamless live coin overlay
@@ -234,14 +235,14 @@ private fun ScreenshotWithLiveCoins(
                 modifier = Modifier.fillMaxSize()
             )
 
-            // Exact pixel coordinates on 720x1600:
-            // Recharge card white region from x=280..646, y=455..490; '>' chevron starts at x=652
-            val patchLeftPx = (renderedW * (280f / SS_WIDTH)).roundToInt()
-            val patchTopPx = (renderedH * (456f / SS_HEIGHT)).roundToInt()
-            val patchWidthDp = with(density) { (renderedW * ((646f - 280f) / SS_WIDTH)).toDp() }
-            val patchHeightDp = with(density) { (renderedH * ((489f - 456f) / SS_HEIGHT)).toDp() }
-            val coinIconSizeDp = with(density) { (renderedW * (24f / SS_WIDTH)).toDp() }
-            val fontSizeSp = with(density) { (renderedW * (23f / SS_WIDTH)).toSp() }
+            // Exact pixel coordinates on 623x1280:
+            // Recharge card white region x=240..558, y=340..368; '>' chevron starts at x=564
+            val patchLeftPx = (renderedW * (240f / SS_WIDTH)).roundToInt()
+            val patchTopPx = (renderedH * (340f / SS_HEIGHT)).roundToInt()
+            val patchWidthDp = with(density) { (renderedW * ((558f - 240f) / SS_WIDTH)).toDp() }
+            val patchHeightDp = with(density) { (renderedH * ((368f - 340f) / SS_HEIGHT)).toDp() }
+            val coinIconSizeDp = with(density) { (renderedW * (21f / SS_WIDTH)).toDp() }
+            val fontSizeSp = with(density) { (renderedW * (20f / SS_WIDTH)).toSp() }
 
             val coinTextColor by animateColorAsState(
                 targetValue = if (isBoosting) Color(0xFFD98200) else Color(0xFF7B7F85),
@@ -264,7 +265,7 @@ private fun ScreenshotWithLiveCoins(
                     contentScale = ContentScale.Fit,
                     modifier = Modifier.size(coinIconSizeDp)
                 )
-                Spacer(modifier = Modifier.width(with(density) { (renderedW * (7f / SS_WIDTH)).toDp() }))
+                Spacer(modifier = Modifier.width(with(density) { (renderedW * (5f / SS_WIDTH)).toDp() }))
                 Text(
                     text = formattedCoins,
                     color = coinTextColor,
@@ -278,7 +279,7 @@ private fun ScreenshotWithLiveCoins(
                     ),
                     maxLines = 1,
                     modifier = Modifier
-                        .padding(end = with(density) { (renderedW * (6f / SS_WIDTH)).toDp() })
+                        .padding(end = with(density) { (renderedW * (7f / SS_WIDTH)).toDp() })
                         .testTag("prank_coin_counter")
                 )
             }
