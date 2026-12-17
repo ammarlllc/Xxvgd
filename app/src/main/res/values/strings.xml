@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Ammar Hacker</string>
+    <string name="brand_header">AMMAR HACKER</string>
+    <string name="brand_subtitle">PYTHON + GO COMPILER // AI SS MODIFIER</string>
+    <string name="tab_compiler">Compiler</string>
+    <string name="tab_screenshot">SS Modifier</string>
+    <string name="tab_vault">Snippets</string>
+    <string name="run_code">Run</string>
+    <string name="running_code">Compiling...</string>
+    <string name="smart_paste">Smart Paste</string>
+    <string name="human_type_label">Live Type</string>
+    <string name="stdin_label">Standard Input (stdin)</string>
+    <string name="output_console">Terminal Output</string>
+    <string name="pick_screenshot">Pick App Screenshot</string>
+    <string name="modify_and_generate">Analyze &amp; Generate Modified Code</string>
+    <string name="type_into_editor">Type Into Editor (1-by-1)</string>
+    <string name="clear_editor">Clear</string>
+    <string name="pause_typing">Pause</string>
+    <string name="resume_typing">Resume</string>
+    <string name="finish_typing">Finish Now</string>
+    <string name="stop_typing">Stop</string>
+</resources>

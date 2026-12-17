@@ -1,0 +1,6 @@
+{
+  "name": "Ammar Hacker",
+  "description": "Python & Go compiler IDE with human-like live line-by-line code typing and screenshot-to-modified-code AI generation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
